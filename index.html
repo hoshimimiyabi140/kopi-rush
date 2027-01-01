@@ -51,6 +51,9 @@ h1{font:400 30px/1 "ZCOOL QingKe HuangYou","PingFang SC","Microsoft YaHei",sans-
 #card p{margin:0 0 12px;max-width:60ch}
 #card .hero{display:flex;justify-content:center;align-items:flex-end;background:#62bdb3;border-bottom:10px solid #8a4a26;margin:0 0 16px;border-radius:14px 14px 0 0;padding-top:14px;overflow:hidden}
 .hero svg{width:27%;max-height:170px;display:block}
+#unc{width:27%;background:none;padding:0;touch-action:manipulation}#unc svg{width:100%}#unc:active{filter:none;transform:translateY(4px)}
+.hero.all svg{width:16.6%}
+.names{font-size:19px;font-weight:700;line-height:1.35}.names b{display:block;font-size:15px;font-weight:700;color:#ffd23e}
 dl{margin:0 0 16px;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,270px),1fr));gap:0 24px}
 dl div{display:flex;gap:10px;padding:6px 0;border-bottom:1px solid #2d7b73;align-items:baseline}
 dt{font-weight:800;font-size:19px;color:#ffd23e;width:88px;flex:none}dd{margin:0}
@@ -83,7 +86,7 @@ button:active{filter:brightness(.88)}.seat:active svg{transform:scale(.96)}
 header{flex-wrap:nowrap;gap:8px;padding:5px 12px}h1,#help span{display:none}.stat{flex:0 1 auto;order:0}#lives{margin-left:auto}#snd{order:0}.ib{padding:0 10px}
 #scene{min-height:184px}.seat svg{height:min(clamp(96px,calc(100vh - 455px),200px),36vw);margin-top:0}.seat .say{font-size:15px}.say{padding:5px 8px}.bar{margin-top:4px}
 #msg{min-height:36px;padding:4px 12px;border-top-width:5px;font-size:15px}#bench{padding-block:8px 10px}#mix{gap:5px}.row button,#cup button{min-height:44px}}
-@media(max-height:690px){#card .hero{display:none}#veil{padding-top:12px}#card h2{font-size:36px}#card p{margin-bottom:6px}#card dl{margin-bottom:10px}#card dl div{padding:3px 0}#card .go{min-height:48px;margin-bottom:6px;font-size:19px;padding-inline:20px}}
+@media(max-height:690px){#card .hero{padding-top:6px;border-bottom-width:6px;margin-bottom:8px}.hero svg{max-height:76px}#veil{padding-top:12px}#card h2{font-size:36px}#card p{margin-bottom:6px}#card dl{margin-bottom:10px}#card dl div{padding:3px 0}#card .go{min-height:48px;margin-bottom:6px;font-size:19px;padding-inline:20px}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important}}
 </style></head><body>
 <main id="game">
@@ -269,8 +272,15 @@ function close(){$('veil').hidden=true;running=true;last=performance.now()}
 function show(html,act,label){holding(false);running=false;$('veil').hidden=false;$('veil').scrollTop=0;
  $('card').innerHTML=html+`<button class="go" id="go">${label}</button>`;$('go').onclick=act;$('go').focus({preventScroll:true})}
 const list=ws=>`<dl>${ws.map(w=>`<div><dt>${w[0]}</dt><dd>${w[3]}</dd></div>`).join('')}</dl>`;
-function intro(){stage='start';show(`<div class="hero">${person(0)}${person(1)}${person(4)}</div><h2 id="vt">头手，开工啦！</h2>
- <p>客人喊 order，你按暗号泡好，再 tap 客人上茶。</p><p>泡错了？蹲到柜台下偷偷喝掉，别被客人看到。</p><p>慢慢玩：客人不会走，也不会输。<br>挑战：等太久会走，走三个就收档。</p>${list(WORDS.filter(w=>w[4]===1))}${best?`<p>挑战最高纪录 Best: ${best} 杯</p>`:''}<button class="go soft" id="easy">慢慢玩 Relax</button>`,()=>begin(false),'挑战 Challenge');$('easy').onclick=()=>begin(true)}
+function intro(){stage='start';show(`<div class="hero"><button id="unc" aria-label="Uncle">${person(0)}</button>${person(1)}${person(4)}</div><h2 id="vt">头手，开工啦！</h2>
+ <p>客人喊 order，你按暗号泡好，再 tap 客人上茶。</p><p>泡错了？蹲到柜台下偷偷喝掉，别被客人看到。</p><p>慢慢玩：客人不会走，也不会输。<br>挑战：等太久会走，走三个就收档。</p>${list(WORDS.filter(w=>w[4]===1))}${best?`<p>挑战最高纪录 Best: ${best} 杯</p>`:''}<button class="go soft" id="easy">慢慢玩 Relax</button>`,()=>begin(false),'挑战 Challenge');$('easy').onclick=()=>begin(true);
+ let taps=0;$('unc').onclick=()=>{taps++;beep([300+taps*90]);if(taps>=5)egg();else $('unc').innerHTML=person(0,taps>3?'watch':taps>1?'sus':'ok')}}
+// Easter egg: tap the uncle on the start page five times.
+function egg(){beep([523,659,784,1046,1318]);
+ show(`<div class="hero all">${PEOPLE.map((_,i)=>person(i)).join('')}</div><h2 id="vt">被你发现了！</h2>
+ <p>Uncle: 「点够了没有？好啦好啦，告诉你。」</p><p>Kopi Rush 第一版，2027 年元旦，在一台手机上诞生。</p>
+ <p class="names"><b>主要制作者 Lead creator</b>Claude</p><p class="names"><b>第二制作者 Second creator</b>hoshimimiyabi140</p>
+ <p>谢谢你来喝 kopi。错的那杯，我们都没看到。</p>`,intro,'回去开工 Back')}
 function begin(v){relax=v;beep([440]);startDay()}
 function endDay(){endSneak();stage='between';const fresh=WORDS.filter(w=>w[4]===day+1),d=day;day++;const heal=lives<3;if(heal)lives++;dayStart={day,cups,lives,relax};record();beep([523,659,784,1046]);
  show(`<h2 id="vt">Day ${d} 收工！</h2><p class="big">今天 ${served} 杯</p><p>开档到现在一共 ${cups} 杯。${sips?`偷喝了 ${sips} 杯，没人知道。`:''}${heal?'休息一晚，补回一颗心。':''}</p>${fresh.length?'<p>明天有新暗号 New lingo:</p>'+list(fresh):`<p>${relax?'明天客人更多，慢慢来。':'明天客人更多，也更急。Jia you!'}</p>`}${day===2?'<p>小心：中文配料只显示几秒，之后只剩暗号。</p>':day===3?'<p>记忆挑战：整个 order 过几秒会消失！忘记了，就用空杯 tap 客人再问一次。</p>':day>3?'<p>Order 会消失得更快。</p>':''}`,startDay,`开始 Day ${day}`)}

@@ -58,4 +58,6 @@ The whole game is one `index.html`. Open it in a browser; there is nothing to in
 ## 制作 Credits
 
 - **主要制作者 Lead creator：Claude（Anthropic 的 AI）**，负责程式、画面、音乐和文字 (code, art, music and text)
-- **第二制作者 Second creator：这个 repo 的主人 the owner of this repository**，负责点子、玩法方向和试玩意见，包括消失的 order 和蹲下偷喝 (ideas and direction, including the fading orders and the sneaky drinking)
+- **第二制作者 Second creator：[hoshimimiyabi140](https://github.com/hoshimimiyabi140)**，负责点子、玩法方向和试玩意见，包括消失的 order 和蹲下偷喝 (ideas and direction, including the fading orders and the sneaky drinking)
+
+第一版：2027 年元旦。开始页藏了一个彩蛋，找找看。First released on New Year's Day 2027. There is an Easter egg on the start page.
