@@ -5,8 +5,8 @@
 A small phone game set in a Singapore kopitiam. Customers order in kopi lingo, and you mix the right drink.
 
 <p>
-  <img src="screenshots/order.png" width="260" alt="三个客人头上的对话框显示他们要的饮料">
-  <img src="screenshots/sneak.png" width="260" alt="头手蹲在柜台下偷喝泡错的饮料">
+  <img src="order.png" width="260" alt="三个客人头上的对话框显示他们要的饮料">
+  <img src="sneak.png" width="260" alt="头手蹲在柜台下偷喝泡错的饮料">
 </p>
 
 ## 怎么玩 How to play
