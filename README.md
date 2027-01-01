@@ -4,6 +4,10 @@
 
 A small phone game set in a Singapore kopitiam. Customers order in kopi lingo, and you mix the right drink.
 
+## [点这里玩 Play now](https://hoshimimiyabi140.github.io/kopi-rush/)
+
+适合用手机直向玩。Best on a phone, held upright.
+
 <p>
   <img src="order.png" width="260" alt="三个客人头上的对话框显示他们要的饮料">
   <img src="sneak.png" width="260" alt="头手蹲在柜台下偷喝泡错的饮料">
