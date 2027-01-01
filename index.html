@@ -65,6 +65,12 @@ button:active{filter:brightness(.88)}.seat:active svg{transform:scale(.96)}
 #gulp{height:16px;border-radius:8px;background:#5d3524;overflow:hidden}#gulp i{display:block;height:100%;background:#ffd23e;transform:scaleX(0);transform-origin:left}
 #hold{min-height:78px;border-radius:16px;background:#e3222f;color:#fff;font-weight:800;font-size:21px;box-shadow:inset 0 -6px #a5121d;touch-action:none}
 #hold.on{background:#16877c;box-shadow:inset 0 6px #0d5f57}
+#talk{flex:1;max-width:420px;display:flex;flex-direction:column;justify-content:center;gap:10px;background:none;color:#32170c;text-align:start;padding:0}
+#talk[hidden],#act[hidden]{display:none}
+#talk span{display:block;border-radius:14px;padding:8px 12px;font-weight:700;line-height:1.3;background:#fff;border-top-right-radius:3px}
+#talk b{display:block;font-size:13px;color:#a5121d}
+#talk .mine{background:#ffd23e;border-radius:14px;border-bottom-left-radius:3px;font-size:18px}
+#talk small{color:#e8cfc0;font-size:13px;text-align:center}
 #pour{min-height:44px;border-radius:12px;background:#70402a;color:#fff;font-weight:700}
 .tag{position:absolute;bottom:6px;left:50%;transform:translateX(-50%);white-space:nowrap;border-radius:9px;padding:2px 9px;font-weight:800;font-size:15px;background:#0d4f49;color:#fff}
 .tag.sus{background:#ffd23e;color:#32170c}.tag.watch{background:#e3222f;font-size:18px}
@@ -86,7 +92,7 @@ header{flex-wrap:nowrap;gap:8px;padding:5px 12px}h1,#help span{display:none}.sta
 <button class="ib" id="help">暗号<span> Lingo</span></button><button class="ib" id="snd">音乐开</button></header>
 <section id="scene" aria-label="Customers"><svg id="wall" preserveAspectRatio="xMidYMax slice" viewBox="0 0 960 400" aria-hidden="true"></svg><div id="seats"></div></section>
 <div id="msg" role="status">泡好了，tap 客人上茶！</div>
-<section id="bench" aria-label="Mix a drink"><div id="cup"><div id="cupart" style="display:contents"></div><button id="clear">倒掉 Clear</button></div><div id="mix"></div><div id="sneak" hidden><div id="me"></div><div id="act"><p id="tip"></p><div id="gulp"><i></i></div><button id="hold">按住偷喝</button><button id="pour">算了，倒掉</button></div></div></section>
+<section id="bench" aria-label="Mix a drink"><div id="cup"><div id="cupart" style="display:contents"></div><button id="clear">倒掉 Clear</button></div><div id="mix"></div><div id="sneak" hidden><div id="me"></div><button id="talk" hidden></button><div id="act"><p id="tip"></p><div id="gulp"><i></i></div><button id="hold">按住偷喝</button><button id="pour">算了，倒掉</button></div></div></section>
 <div id="veil" role="dialog" aria-modal="true" aria-labelledby="vt"><div id="card"></div></div>
 </main>
 <script>
@@ -205,7 +211,7 @@ function stats(){$('day').textContent=day;$('cups').textContent=cups;$('game').c
 function drawCup(){$('cupart').innerHTML=cupArt(cup);
  for(const b of $('mix').querySelectorAll('button'))b.setAttribute('aria-pressed',cup[b.dataset.k]===b.dataset.v)}
 function drawSeat(i,cls=''){const b=$('seats').children[i],s=seats[i];b.className='seat '+cls;b.disabled=!s;
- b.innerHTML=s?`<span class="in-seat"><span class="say${s.ph===2?' gone':''}">${s.ph===2?'？？？<em>记得吗？</em>':nameOf(s.o)+(s.ph?'':`<em>${recipe(s.o)}</em>`)}<span class="bar"><i></i></span></span>${person(s.p,sneak?gaze(i):s.mad?'sad':'ok')}</span>${sneak?`<span class="tag ${gaze(i)}">${{away:'滑手机',sus:'嗯？',watch:'在看你！'}[gaze(i)]}</span>`:''}`:'';
+ b.innerHTML=s?`<span class="in-seat"><span class="say${s.ph===2?' gone':''}">${s.ph===2?'？？？<em>记得吗？</em>':nameOf(s.o)+(s.ph?'':`<em>${recipe(s.o)}</em>`)}<span class="bar"><i></i></span></span>${person(s.p,sneak?.talk?(sneak.talk.who===i?'sad':'ok'):sneak?gaze(i):s.mad?'sad':'ok')}</span>${sneak&&!sneak.talk?`<span class="tag ${gaze(i)}">${{away:'滑手机',sus:'嗯？',watch:'在看你！'}[gaze(i)]}</span>`:''}`:'';
  if(s)bar(i)}
 function bar(i){const s=seats[i],e=$('seats').children[i].querySelector('.bar');if(!e)return;const r=Math.max(0,s.t/s.max);e.firstChild.style.transform=`scaleX(${r})`;e.classList.toggle('low',r<.35)}
 const say=t=>$('msg').textContent=t;
@@ -214,19 +220,32 @@ function arrive(){const free=[0,1,2].filter(i=>!seats[i]);if(!free.length||!left
  seats[i]={o:makeOrder(day),p:pick(PEOPLE.map((_,n)=>n).filter(n=>!used.includes(n))),t:max,max,age:0,ph:0};left--;nextIn=gap();drawSeat(i,'in');beep([520])}
 // Sneaking: one customer at a time looks up (away -> sus -> watch). Drinking while watched means caught.
 let sneak=null,sips=0;
+const glance=()=>Math.max(.5,.9-day*.05)+Math.random()*.7; // seconds between looks
 const gaze=i=>sneak&&sneak.who===i?sneak.look:'away';
 const redraw=()=>[0,1,2].forEach(i=>drawSeat(i));
-function startSneak(){sneak={look:'away',who:-1,t:1.6+Math.random(),got:0,hold:false,g:0};$('sneak').hidden=false;drawSneak();redraw()}
+const spoken=(k,v)=>({hot:'热的',peng:'冰的',gau:'浓的',po:'淡的'})[v]||(k==='body'?'正常浓度':cn(k,v));
+const EXCUSES=['这杯不是你的啦，是别人的！','谁说这杯是你的？你的还在泡 leh。','没有错啊，这杯是隔壁桌的！','我知道啊，本来就不是给你的！','你的还没好，这杯是……是外卖的！','我有讲这杯是你的咩？'];
+let lastExcuse='';
+function argue(i,bad){const s=seats[i],list=o=>bad.map(k=>spoken(k,o[k])).join('、');
+ lastExcuse=pick(EXCUSES.filter(x=>x!==lastExcuse));
+ const line=`<span><b>${PEOPLE[s.p].n}</b>我的是 ${nameOf(s.o)}，要${list(s.o)}。你这杯是${list(cup)}，做错了啦！</span>`;
+ startSneak();sneak.talk={who:i,t:2.6,step:0,line};drawTalk();redraw()}
+function drawTalk(){const k=sneak?.talk;$('talk').hidden=!k;$('act').hidden=!!k;
+ if(k)$('talk').innerHTML=k.line+(k.step?`<span class="mine"><b>你（嘴硬）</b>${lastExcuse}</span>`:'')+'<small>点一下继续</small>'}
+function nextTalk(){const k=sneak?.talk;if(!k||!running)return;
+ if(k.step){sneak.talk=null;say('趁他们滑手机，蹲下去喝掉证据！');redraw()}else{k.step=1;k.t=2.6;beep([330,392,330])}
+ drawTalk()}
+function startSneak(){sneak={look:'away',who:-1,t:.8+Math.random()*.5,got:0,hold:false,g:0};$('sneak').hidden=false;drawSneak();redraw()}
 function endSneak(){if(!sneak)return;sneak=null;$('sneak').hidden=true;cup=plain();drawCup();redraw()}
 function drawSneak(){$('me').innerHTML=meArt(sneak.hold);$('hold').classList.toggle('on',sneak.hold);$('hold').textContent=sneak.hold?'咕噜咕噜…':'按住偷喝';
  $('tip').textContent=sneak.look==='watch'?'有人在看，不要动！':sneak.look==='sus'?'小心，有人抬头了…':'没人看，快喝！'}
-function holding(v){if(!sneak||!running||sneak.hold===v)return;sneak.hold=v;drawSneak()}
-function sneakTick(dt){const k=sneak;k.t-=dt;
+function holding(v){if(!sneak||sneak.talk||!running||sneak.hold===v)return;sneak.hold=v;drawSneak()}
+function sneakTick(dt){const k=sneak;if(k.talk){if((k.talk.t-=dt)<=0)nextTalk();return}k.t-=dt;
  if(k.who>=0&&!seats[k.who]){k.who=-1;k.look='away';k.t=1;redraw();drawSneak()}
  if(k.t<=0){const here=[0,1,2].filter(i=>seats[i]);
   if(k.look==='away'&&here.length){k.look='sus';k.who=pick(here);k.t=Math.max(.5,.95-day*.05);beep([700])}
-  else if(k.look==='sus'){if(Math.random()<.25){k.look='away';k.who=-1;k.t=1+Math.random()}else{k.look='watch';k.t=1+Math.random()*.9}}
-  else{k.look='away';k.who=-1;k.t=1.3+Math.random()*1.6}
+  else if(k.look==='sus'){if(Math.random()<.15){k.look='away';k.who=-1;k.t=glance()}else{k.look='watch';k.t=1+Math.random()*.9}}
+  else{k.look='away';k.who=-1;k.t=glance()}
   redraw();drawSneak()}
  if(!k.hold)return;
  if(k.look==='watch'){const s=seats[k.who],n=PEOPLE[s.p].n;if(!relax)s.t-=s.max*.25;endSneak();
@@ -241,7 +260,7 @@ function serve(i){const s=seats[i];if(!s||!running)return;if(sneak){say('先处�
  const bad=Object.keys(s.o).filter(k=>s.o[k]!==cup[k]);
  if(bad.length){combo=0;if(!relax){s.t-=s.max*.2;s.mad=true}s.age=0;s.ph=0;const k=bad[0],w=WORDS.find(w=>w[1]===k&&w[2]===s.o[k]);
   const dflt={milk:'没讲 O 或 C = 炼奶 (condensed milk)',body:'没讲 gau 或 po = 正常浓度 (regular)',sugar:'没讲 kosong 或 siew dai = 正常甜 (sweet)',temp:'没讲 peng = 热的 (hot)'};
-  say('不对 lah! '+(w?`"${w[0]}" = ${w[3]}`:dflt[k]));drawSeat(i,'no');beep([220,160],'square');$('gulp').firstChild.style.transform='';startSneak();return}
+  say('不对 lah! '+(w?`"${w[0]}" = ${w[3]}`:dflt[k]));drawSeat(i,'no');beep([220,160],'square');$('gulp').firstChild.style.transform='';argue(i,bad);return}
  combo++;served++;cups++;seats[i]=null;drawSeat(i);cup=plain();drawCup();stats();
  say(`${pick(['Shiok!','赞啦!','Steady lah!','好喝!','Power!'])}${combo>1?` 连对 ${combo} 杯`:''}`);beep([660,880,1100])}
 function startDay(){endSneak();sips=0;dayStart={day,cups,lives,relax};left=crowd();seats=[null,null,null];cup=plain();combo=0;served=0;nextIn=0;stage='play';
@@ -261,7 +280,7 @@ function over(){endSneak();stage='over';const was=best,rec=record();beep([400,30
 let last=performance.now();
 function tick(now){const dt=Math.min(.1,(now-last)/1000);last=now;
  if(running){if(sneak)sneakTick(dt);nextIn-=dt;if(nextIn<=0||(left&&!seats.some(Boolean)))arrive();
-  for(let i=0;i<3&&running;i++){const s=seats[i];if(!s)continue;if(!relax)s.t-=sneak?dt*.4:dt;if(!sneak)s.age+=dt;const ph=phase(s),turn=ph!==s.ph;s.ph=ph;
+  for(let i=0;i<3&&running;i++){const s=seats[i];if(!s)continue;if(!relax&&!sneak?.talk)s.t-=sneak?dt*.4:dt;if(!sneak)s.age+=dt;const ph=phase(s),turn=ph!==s.ph;s.ph=ph;
    if(s.t<=0){seats[i]=null;lives--;combo=0;drawSeat(i);stats();say(`${PEOPLE[s.p].n} 等太久，走掉了！`);beep([240,140],'sawtooth');if(lives<=0)over()}
    else if(!s.mad&&s.t/s.max<.35){s.mad=true;drawSeat(i)}else if(turn)drawSeat(i);else bar(i)}
   if(running&&!left&&!seats.some(Boolean))endDay()}
@@ -276,6 +295,7 @@ $('seats').onclick=e=>{const b=e.target.closest('.seat');if(b)serve([...$('seats
  h.onpointerup=h.onpointercancel=h.onlostpointercapture=h.onblur=()=>holding(false);
  h.oncontextmenu=e=>e.preventDefault();h.addEventListener('touchstart',e=>e.preventDefault(),{passive:false});
  h.onkeydown=e=>{if(e.key===' '||e.key==='Enter'){e.preventDefault();holding(true)}};h.onkeyup=()=>holding(false)}
+$('talk').onclick=nextTalk;
 $('pour').onclick=()=>{endSneak();say('倒掉了，有点浪费 leh');beep([180])};
 $('clear').onclick=()=>{cup=plain();drawCup();beep([180])};
 $('help').onclick=()=>{if(stage!=='play'||!running)return;show(`<h2 id="vt">Kopi 暗号表</h2><p>游戏暂停中 Paused. 顺序: 饮料 + 奶 + 浓淡 + 甜度 + 冰。没讲的就用正常。</p>${list(WORDS)}<button class="go soft" id="menu">重新开始 / 换模式</button>`,close,'继续 Resume');$('menu').onclick=()=>{day=1;cups=0;lives=3;dayStart={day,cups,lives,relax};stats();intro()}};

@@ -19,9 +19,9 @@ Read the bubble, pick the ingredients, then tap the customer to serve.
 
 ### 泡错了？偷偷喝掉 Made it wrong? Drink the evidence
 
-泡错的那杯可以蹲到柜台下面偷喝。客人滑手机时按住喝，他们抬头时马上放手，不然会被抓包。
+客人会说你做错了，头手会嘴硬说「这杯不是你的啦！」。然后那杯可以蹲到柜台下面偷喝。客人滑手机时按住喝，他们抬头时马上放手，不然会被抓包。
 
-Hold to drink while customers are on their phones, and let go before they look up.
+The customer complains, you insist it was never theirs, then you crouch under the counter. Hold to drink while customers are on their phones, and let go before they look up.
 
 ### 两种玩法 Two modes
 
