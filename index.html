@@ -44,7 +44,7 @@ h1{font:400 30px/1 "ZCOOL QingKe HuangYou","PingFang SC","Microsoft YaHei",sans-
 .row button{flex:1;background:#efe4da;border-radius:11px;min-height:46px;padding:3px 2px;font-weight:800;font-size:17px;line-height:1.05;box-shadow:inset 0 -4px #cdb9aa}
 .row small{display:block;font-weight:500;font-size:13px}
 .row [aria-pressed=true]{background:#ffd23e;box-shadow:inset 0 4px #d9a300}
-#veil{position:absolute;inset:0;background:#0d4f49;color:#fff;z-index:2;overflow:auto;padding:22px 16px}
+#veil{position:fixed;inset:0;background:#0d4f49;color:#fff;z-index:2;overflow:auto;padding:22px 16px}
 #veil[hidden]{display:none}
 #card{width:min(100%,640px);margin:auto}
 #card h2{font:400 46px/1.05 "ZCOOL QingKe HuangYou","PingFang SC","Microsoft YaHei",sans-serif;margin:0 0 8px}
@@ -58,7 +58,7 @@ dl{margin:0 0 16px;display:grid;grid-template-columns:repeat(auto-fit,minmax(min
 dl div{display:flex;gap:10px;padding:6px 0;border-bottom:1px solid #2d7b73;align-items:baseline}
 dt{font-weight:800;font-size:19px;color:#ffd23e;width:88px;flex:none}dd{margin:0}
 button:active{filter:brightness(.88)}.seat:active svg{transform:scale(.96)}
-.relax .bar,.relax #lives{display:none}.relax #help{margin-left:auto}
+.relax .bar,.relax #lives{display:none}
 #bench{position:relative}
 #sneak{position:absolute;inset:0;background:#2b130a;color:#fff;display:flex;gap:12px;padding:8px 14px 10px 6px;justify-content:center}
 #sneak[hidden]{display:none}
@@ -81,9 +81,9 @@ button:active{filter:brightness(.88)}.seat:active svg{transform:scale(.96)}
 .go{background:#e3222f;color:#fff;font-weight:800;font-size:21px;border-radius:14px;min-height:54px;padding:6px 26px;box-shadow:inset 0 -5px #a5121d}
 .big{font-size:40px;font-weight:800;line-height:1.1}
 .go.soft{background:#ffd23e;color:#32170c;box-shadow:inset 0 -5px #d9a300}
-@media(max-width:600px){header{flex-wrap:wrap}h1{font-size:26px;flex:1 0 calc(100% - 125px)}.stat{order:1;flex:1 0 auto}#snd{order:2}#bench{gap:10px;padding-inline:10px}}
+@media(max-width:600px){header{flex-wrap:wrap}h1{font-size:26px;flex:1 1 calc(100% - 150px)}header{column-gap:10px}.stat{order:1;flex:1 0 auto}#snd{order:2}#bench{gap:10px;padding-inline:10px}}
 @media(max-width:600px) and (max-height:725px){
-header{flex-wrap:nowrap;gap:8px;padding:5px 12px}h1,#help span{display:none}.stat{flex:0 1 auto;order:0}#lives{margin-left:auto}#snd{order:0}.ib{padding:0 10px}
+header{flex-wrap:nowrap;gap:8px;padding:5px 12px}h1,#help span{display:none}.stat{flex:0 1 auto;order:0}#lives,.relax #help{margin-left:auto}#snd{order:0}.ib{padding:0 10px}
 #scene{min-height:184px}.seat svg{height:min(clamp(96px,calc(100vh - 455px),200px),36vw);margin-top:0}.seat .say{font-size:15px}.say{padding:5px 8px}.bar{margin-top:4px}
 #msg{min-height:36px;padding:4px 12px;border-top-width:5px;font-size:15px}#bench{padding-block:8px 10px}#mix{gap:5px}.row button,#cup button{min-height:44px}}
 @media(max-height:690px){#card .hero{padding-top:6px;border-bottom-width:6px;margin-bottom:8px}.hero svg{max-height:76px}#veil{padding-top:12px}#card h2{font-size:36px}#card p{margin-bottom:6px}#card dl{margin-bottom:10px}#card dl div{padding:3px 0}#card .go{min-height:48px;margin-bottom:6px;font-size:19px;padding-inline:20px}}
@@ -143,13 +143,13 @@ const eye=m=>m==='away'?'<path d="M76 96q7 6 14 0M110 96q7 6 14 0" fill="none" s
 const mouth=m=>m==='watch'||m==='sus'?'<ellipse cx="100" cy="123" rx="7" ry="6" fill="#8c2b25"/>':m==='sad'?'<path d="M88 127q12-11 24 0" fill="none" stroke="#7a2a20" stroke-width="4" stroke-linecap="round"/><path d="M75 84l14 5M125 84l-14 5" stroke="#2a1510" stroke-width="4" stroke-linecap="round"/>':'<path d="M86 117q14 15 28 0z" fill="#8c2b25"/>';
 const torso=(c,x='')=>`<path d="M22 240q-2-76 44-84l18-4q16 14 32 0l18 4q46 8 44 84z" fill="${c}"/><path d="M140 158q40 10 38 82h-26q4-50-12-82z" fill="#0002"/>${x}`;
 const PEOPLE=[
- {n:'Uncle',d:m=>torso('#f6f3ee','<path d="M22 240q-2-74 38-83l4 83zM178 240q2-74-38-83l-4 83z" fill="#dda679"/>')+face('#dda679','<path d="M58 92q-10-26 6-38 4 20-2 38zM142 92q10-26-6-38-4 20 2 38z" fill="#c9c6c2"/>'+eye(m)+'<g fill="none" stroke="#2c2c33" stroke-width="4"><circle cx="82" cy="95" r="13"/><circle cx="118" cy="95" r="13"/><path d="M95 94h10"/></g>'+mouth(m))},
- {n:'Auntie',d:m=>'<g fill="#3c2430"><circle cx="62" cy="60" r="25"/><circle cx="138" cy="60" r="25"/><circle cx="100" cy="40" r="30"/><circle cx="52" cy="88" r="19"/><circle cx="148" cy="88" r="19"/></g>'+torso('#d8437a','<g fill="#ffd9e6"><circle cx="52" cy="190" r="9"/><circle cx="90" cy="212" r="9"/><circle cx="128" cy="188" r="9"/><circle cx="154" cy="222" r="9"/></g>')+face('#eebd92','<g fill="#3c2430"><circle cx="76" cy="50" r="17"/><circle cx="102" cy="44" r="18"/><circle cx="126" cy="52" r="16"/></g>'+eye(m)+mouth(m)+'<circle cx="57" cy="112" r="5" fill="#2fae8f"/><circle cx="143" cy="112" r="5" fill="#2fae8f"/>')},
- {n:'Makcik',d:m=>torso('#5b3f9c')+'<path d="M44 92q0-64 56-64t56 64q0 50 14 84-34 34-70 34t-70-34q14-34 14-84z" fill="#7f62c9"/><path d="M130 38q26 16 26 54 0 50 14 84-20 20-40 28 18-70 0-166z" fill="#5b3f9c88"/><path d="M65 90q0-38 35-38t35 38v10q0 36-35 36t-35-36z" fill="#c98a5c"/>'+eye(m)+mouth(m)},
- {n:'NS boy',d:m=>torso('#5d6b3a','<g fill="#3f4a28"><path d="M40 190q16-14 26 2t-12 16zM96 206q20-12 28 4t-18 14zM134 178q14-8 22 6t-16 10z"/></g><path d="M76 153l24 24 24-24" fill="none" stroke="#3f4a28" stroke-width="7"/>')+face('#e4ad80','<path d="M58 78q0-46 42-46t42 46q-18-20-42-20t-42 20z" fill="#33231d"/>'+eye(m)+mouth(m))},
- {n:'Office lady',d:m=>'<path d="M48 142q-8-112 52-112t52 112z" fill="#1f1a24"/>'+torso('#2f6fb5','<path d="M78 154l22 50 22-50" fill="none" stroke="#ffd23e" stroke-width="5"/><path d="M84 202h32v28H84z" fill="#fff"/><path d="M90 210h20M90 219h14" stroke="#2f6fb5" stroke-width="3"/>')+face('#a86b43','<path d="M57 88q0-54 43-54t43 54q-34-6-50-32-8 24-36 32z" fill="#1f1a24"/>'+eye(m)+mouth(m))},
- {n:'Ah Boy',d:m=>torso('#fff','<path d="M92 160h16l6 54-14 14-14-14z" fill="#c91f2b"/>')+face('#f0c298','<path d="M55 82q-4-54 48-52 48 2 42 52l-14-22-12 14-16-16-16 16-16-12z" fill="#2b1c18"/>'+eye(m)+mouth(m))}];
-const person=(i,m)=>`<svg viewBox="0 0 200 240" preserveAspectRatio="xMidYMax meet" aria-hidden="true">${PEOPLE[i].d(m)}${m==='away'?'<rect x="80" y="176" width="40" height="62" rx="7" fill="#1c1c24"/><circle cx="91" cy="187" r="4" fill="#62bdb3"/><path d="M70 212q4-14 16-10v16q-12 4-16-6zM130 212q-4-14-16-10v16q12 4 16-6z" fill="#dda679"/>':''}</svg>`;
+ {n:'Uncle',skin:'#dda679',d:m=>torso('#f6f3ee','<path d="M22 240q-2-74 38-83l4 83zM178 240q2-74-38-83l-4 83z" fill="#dda679"/>')+face('#dda679','<path d="M58 92q-10-26 6-38 4 20-2 38zM142 92q10-26-6-38-4 20 2 38z" fill="#c9c6c2"/>'+eye(m)+'<g fill="none" stroke="#2c2c33" stroke-width="4"><circle cx="82" cy="95" r="13"/><circle cx="118" cy="95" r="13"/><path d="M95 94h10"/></g>'+mouth(m))},
+ {n:'Auntie',skin:'#eebd92',d:m=>'<g fill="#3c2430"><circle cx="62" cy="60" r="25"/><circle cx="138" cy="60" r="25"/><circle cx="100" cy="40" r="30"/><circle cx="52" cy="88" r="19"/><circle cx="148" cy="88" r="19"/></g>'+torso('#d8437a','<g fill="#ffd9e6"><circle cx="52" cy="190" r="9"/><circle cx="90" cy="212" r="9"/><circle cx="128" cy="188" r="9"/><circle cx="154" cy="222" r="9"/></g>')+face('#eebd92','<g fill="#3c2430"><circle cx="76" cy="50" r="17"/><circle cx="102" cy="44" r="18"/><circle cx="126" cy="52" r="16"/></g>'+eye(m)+mouth(m)+'<circle cx="57" cy="112" r="5" fill="#2fae8f"/><circle cx="143" cy="112" r="5" fill="#2fae8f"/>')},
+ {n:'Makcik',skin:'#c98a5c',d:m=>torso('#5b3f9c')+'<path d="M44 92q0-64 56-64t56 64q0 50 14 84-34 34-70 34t-70-34q14-34 14-84z" fill="#7f62c9"/><path d="M130 38q26 16 26 54 0 50 14 84-20 20-40 28 18-70 0-166z" fill="#5b3f9c88"/><path d="M65 90q0-38 35-38t35 38v10q0 36-35 36t-35-36z" fill="#c98a5c"/>'+eye(m)+mouth(m)},
+ {n:'NS boy',skin:'#e4ad80',d:m=>torso('#5d6b3a','<g fill="#3f4a28"><path d="M40 190q16-14 26 2t-12 16zM96 206q20-12 28 4t-18 14zM134 178q14-8 22 6t-16 10z"/></g><path d="M76 153l24 24 24-24" fill="none" stroke="#3f4a28" stroke-width="7"/>')+face('#e4ad80','<path d="M58 78q0-46 42-46t42 46q-18-20-42-20t-42 20z" fill="#33231d"/>'+eye(m)+mouth(m))},
+ {n:'Office lady',skin:'#a86b43',d:m=>'<path d="M48 142q-8-112 52-112t52 112z" fill="#1f1a24"/>'+torso('#2f6fb5','<path d="M78 154l22 50 22-50" fill="none" stroke="#ffd23e" stroke-width="5"/><path d="M84 202h32v28H84z" fill="#fff"/><path d="M90 210h20M90 219h14" stroke="#2f6fb5" stroke-width="3"/>')+face('#a86b43','<path d="M57 88q0-54 43-54t43 54q-34-6-50-32-8 24-36 32z" fill="#1f1a24"/>'+eye(m)+mouth(m))},
+ {n:'Ah Boy',skin:'#f0c298',d:m=>torso('#fff','<path d="M92 160h16l6 54-14 14-14-14z" fill="#c91f2b"/>')+face('#f0c298','<path d="M55 82q-4-54 48-52 48 2 42 52l-14-22-12 14-16-16-16 16-16-12z" fill="#2b1c18"/>'+eye(m)+mouth(m))}];
+const person=(i,m)=>`<svg viewBox="0 0 200 240" preserveAspectRatio="xMidYMax meet" aria-hidden="true">${PEOPLE[i].d(m)}${m==='away'?`<rect x="80" y="176" width="40" height="62" rx="7" fill="#1c1c24"/><circle cx="91" cy="187" r="4" fill="#62bdb3"/><path d="M70 212q4-14 16-10v16q-12 4-16-6zM130 212q-4-14-16-10v16q12 4 16-6z" fill="${PEOPLE[i].skin}"/>`:''}</svg>`;
 function drinkColor(o){
  const t={kopi:{none:'#2b120a',evap:'#9a5f38',cond:'#84492a'},teh:{none:'#a63c12',evap:'#d99a62',cond:'#c97a42'}}[o.base][o.milk];
  const n=parseInt(t.slice(1),16),f=o.body==='gau'?.72:o.body==='po'?1.25:1;
@@ -171,11 +171,11 @@ function meArt(drinking){const c=cupArt(cup).replace('<svg ','<svg x="-45" y="-4
 
 // ---------- sound ----------
 let ac,sfx,music,rain,sound=2,best=0; // sound: 2 = everything, 1 = rain and effects, 0 = silent
-try{sound=+(localStorage.kopiAudio??(localStorage.kopiSound==='0'?0:2));best=+localStorage.kopiCups||0}catch{}
+try{sound=+(localStorage.kopiAudio??(localStorage.kopiSound==='0'?0:2));if(![0,1,2].includes(sound))sound=2;best=+localStorage.kopiCups||0}catch{}
 const keep=(k,v)=>{try{localStorage[k]=v}catch{}};
 function audio(){ // call from a tap: iPhone only starts sound then
- if(!sound)return;
- if(!ac){ac=new (window.AudioContext||webkitAudioContext)();
+ if(!sound)return;try{
+ if(!ac){ac=new (window.AudioContext||window.webkitAudioContext)();
   const bus=v=>{const g=ac.createGain();g.gain.value=v;g.connect(ac.destination);return g};
   sfx=bus(1.5);music=bus(0);rain=bus(0);
   const n=ac.sampleRate*4,buf=ac.createBuffer(1,n,ac.sampleRate),d=buf.getChannelData(0);
@@ -185,8 +185,8 @@ function audio(){ // call from a tap: iPhone only starts sound then
   src.connect(lo).connect(hi).connect(rain);src.start();
   beatAt=ac.currentTime+.2;setInterval(band,200)}
  if(ac.state!=='running')ac.resume()?.catch?.(()=>{});
- levels()}
-function levels(){if(!ac)return;const t=ac.currentTime;music.gain.setTargetAtTime(sound===2?.9:0,t,.4);rain.gain.setTargetAtTime(sound?.1:0,t,.4)}
+ levels()}catch{}}
+function levels(){if(!rain)return;const t=ac.currentTime;music.gain.setTargetAtTime(sound===2?.9:0,t,.4);rain.gain.setTargetAtTime(sound?.1:0,t,.4)}
 function note(out,f,t,len,vol,type='sine'){const o=ac.createOscillator(),g=ac.createGain();o.type=type;o.frequency.value=f;
  g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(vol,t+.02);g.gain.exponentialRampToValueAtTime(.0001,t+len);
  o.connect(g).connect(out);o.start(t);o.stop(t+len+.05)}
@@ -207,7 +207,9 @@ function beep(notes,type='triangle'){if(!sound)return;try{
  notes.forEach((f,i)=>{const o=ac.createOscillator(),g=ac.createGain(),t=ac.currentTime+i*.08;o.type=type;o.frequency.value=f;g.gain.setValueAtTime(.12,t);g.gain.exponentialRampToValueAtTime(.001,t+.16);o.connect(g).connect(sfx);o.start(t);o.stop(t+.17)})}catch{}}
 
 // ---------- game ----------
-let day=1,cups=0,relax=false,lives=3,combo=0,cup=plain(),seats=[null,null,null],left=0,nextIn=0,running=false,stage='start',served=0,dayStart={day:1,cups:0,lives:3,relax:false};
+let day=1,cups=0,relax=false,lives=3,combo=0,cup=plain(),seats=[null,null,null],left=0,nextIn=0,running=false,stage='start',served=0,runBest=0,dayStart={};
+const mark=()=>dayStart={day,cups,lives,relax,runBest};
+function newRun(){day=1;cups=0;lives=3;runBest=best;mark();stats()}
 const patience=()=>Math.max(11,30-day*2.5), gap=()=>Math.max(2.4,7-day*.7), crowd=()=>Math.min(20,5+day*2);
 function stats(){$('day').textContent=day;$('cups').textContent=cups;$('game').classList.toggle('relax',relax);
  $('lives').innerHTML=`<svg width="78" height="24" viewBox="0 0 78 24" role="img" aria-label="${lives} lives left">${[0,1,2].map(i=>`<path transform="translate(${i*26})" d="M12 22Q-2 11 3 5t9 1q4-7 9-1t-9 17z" fill="${i<lives?'#ffd23e':'#8e0f1a'}"/>`).join('')}</svg>`}
@@ -224,6 +226,8 @@ function arrive(){const free=[0,1,2].filter(i=>!seats[i]);if(!free.length||!left
 // Sneaking: one customer at a time looks up (away -> sus -> watch). Drinking while watched means caught.
 let sneak=null,sips=0;
 const glance=()=>Math.max(.5,.9-day*.05)+Math.random()*.7; // seconds between looks
+// A penalty leaves at least a moment, so the customer's line can be read before they walk out.
+const annoy=(s,part)=>{if(!relax){s.t=Math.max(Math.min(s.t,2.5),1.2,s.t-s.max*part);s.mad=true}};
 const gaze=i=>sneak&&sneak.who===i?sneak.look:'away';
 const redraw=()=>[0,1,2].forEach(i=>drawSeat(i));
 const spoken=(k,v)=>({hot:'热的',peng:'冰的',gau:'浓的',po:'淡的'})[v]||(k==='body'?'正常浓度':cn(k,v));
@@ -232,14 +236,14 @@ let lastExcuse='';
 function argue(i,bad){const s=seats[i],list=o=>bad.map(k=>spoken(k,o[k])).join('、');
  lastExcuse=pick(EXCUSES.filter(x=>x!==lastExcuse));
  const line=`<span><b>${PEOPLE[s.p].n}</b>我的是 ${nameOf(s.o)}，要${list(s.o)}。你这杯是${list(cup)}，做错了啦！</span>`;
- startSneak();sneak.talk={who:i,t:2.6,step:0,line};drawTalk();redraw()}
+ startSneak();sneak.from=s;sneak.talk={who:i,t:2.6,step:0,line};drawTalk();redraw();$('seats').children[i].classList.add('no')}
 function drawTalk(){const k=sneak?.talk;$('talk').hidden=!k;$('act').hidden=!!k;
  if(k)$('talk').innerHTML=k.line+(k.step?`<span class="mine"><b>你（嘴硬）</b>${lastExcuse}</span>`:'')+'<small>点一下继续</small>'}
 function nextTalk(){const k=sneak?.talk;if(!k||!running)return;
  if(k.step){sneak.talk=null;say('趁他们滑手机，蹲下去喝掉证据！');redraw()}else{k.step=1;k.t=2.6;beep([330,392,330])}
  drawTalk()}
-function startSneak(){sneak={look:'away',who:-1,t:.8+Math.random()*.5,got:0,hold:false,g:0};$('sneak').hidden=false;drawSneak();redraw()}
-function endSneak(){if(!sneak)return;sneak=null;$('sneak').hidden=true;cup=plain();drawCup();redraw()}
+function startSneak(){sneak={look:'away',who:-1,t:.8+Math.random()*.5,got:0,hold:false,g:0};$('sneak').hidden=false;$('mix').inert=$('cup').inert=true;drawSneak();redraw()}
+function endSneak(){if(!sneak)return;sneak=null;$('sneak').hidden=true;$('mix').inert=$('cup').inert=false;cup=plain();drawCup();redraw()}
 function drawSneak(){$('me').innerHTML=meArt(sneak.hold);$('hold').classList.toggle('on',sneak.hold);$('hold').textContent=sneak.hold?'咕噜咕噜…':'按住偷喝';
  $('tip').textContent=sneak.look==='watch'?'有人在看，不要动！':sneak.look==='sus'?'小心，有人抬头了…':'没人看，快喝！'}
 function holding(v){if(!sneak||sneak.talk||!running||sneak.hold===v)return;sneak.hold=v;drawSneak()}
@@ -251,25 +255,26 @@ function sneakTick(dt){const k=sneak;if(k.talk){if((k.talk.t-=dt)<=0)nextTalk();
   else{k.look='away';k.who=-1;k.t=glance()}
   redraw();drawSneak()}
  if(!k.hold)return;
- if(k.look==='watch'){const s=seats[k.who],n=PEOPLE[s.p].n;if(!relax)s.t-=s.max*.25;endSneak();
+ if(k.look==='watch'){const s=seats[k.who],n=PEOPLE[s.p].n;annoy(s,.25);endSneak();
   say(n+': '+pick(['Eh! 头手偷喝 ah?','喂，你蹲在那边做么？','Wah，自己泡自己喝！','我看到了 hor!']));beep([500,300,180],'sawtooth');return}
  k.got+=dt/2.8;k.g-=dt;if(k.g<=0){k.g=.32;beep([170,120],'sine')}
  $('gulp').firstChild.style.transform=`scaleX(${Math.min(1,k.got)})`;
- if(k.got>=1){sips++;for(const s of seats)if(s&&!relax)s.t=Math.min(s.max,s.t+s.max*.2);endSneak();
+ if(k.got>=1){sips++;const s=k.from;if(!relax&&seats.includes(s)){s.t=Math.min(s.max,s.t+s.max*.2);s.mad=s.t/s.max<.35}endSneak();
   say(pick(['喝完了，没人发现。Shiok!','神不知鬼不觉，嗝～','证据消灭！','其实错的也蛮好喝。']));beep([523,659,784])}}
 function serve(i){const s=seats[i];if(!s||!running)return;if(sneak){say('先处理手上这杯错的！');return}
- if(!cup.base&&s.ph===2){if(!relax)s.t-=s.max*.1;s.age=0;s.ph=0;say('再讲一次: '+nameOf(s.o)+(relax?'':'（有点不耐烦了）'));drawSeat(i);beep([300,360]);return}
+ if(!cup.base&&s.ph===2){annoy(s,.1);s.age=0;s.ph=0;say('再讲一次: '+nameOf(s.o)+(relax?'':'（有点不耐烦了）'));drawSeat(i);beep([300,360]);return}
  if(!cup.base){say('杯子还是空的 leh，先选咖啡或茶');beep([200],'square');return}
  const bad=Object.keys(s.o).filter(k=>s.o[k]!==cup[k]);
- if(bad.length){combo=0;if(!relax){s.t-=s.max*.2;s.mad=true}s.age=0;s.ph=0;const k=bad[0],w=WORDS.find(w=>w[1]===k&&w[2]===s.o[k]);
+ if(bad.length){combo=0;annoy(s,.2);s.age=0;s.ph=0;const k=bad[0],w=WORDS.find(w=>w[1]===k&&w[2]===s.o[k]);
   const dflt={milk:'没讲 O 或 C = 炼奶 (condensed milk)',body:'没讲 gau 或 po = 正常浓度 (regular)',sugar:'没讲 kosong 或 siew dai = 正常甜 (sweet)',temp:'没讲 peng = 热的 (hot)'};
-  say('不对 lah! '+(w?`"${w[0]}" = ${w[3]}`:dflt[k]));drawSeat(i,'no');beep([220,160],'square');$('gulp').firstChild.style.transform='';argue(i,bad);return}
+  say('不对 lah! '+(w?`"${w[0]}" = ${w[3]}`:dflt[k]));beep([220,160],'square');$('gulp').firstChild.style.transform='';argue(i,bad);return}
  combo++;served++;cups++;seats[i]=null;drawSeat(i);cup=plain();drawCup();stats();
  say(`${pick(['Shiok!','赞啦!','Steady lah!','好喝!','Power!'])}${combo>1?` 连对 ${combo} 杯`:''}`);beep([660,880,1100])}
-function startDay(){endSneak();sips=0;dayStart={day,cups,lives,relax};left=crowd();seats=[null,null,null];cup=plain();combo=0;served=0;nextIn=0;stage='play';
+function startDay(){endSneak();sips=0;mark();left=crowd();seats=[null,null,null];cup=plain();combo=0;served=0;nextIn=0;stage='play';
  [0,1,2].forEach(i=>drawSeat(i));drawCup();stats();say('先泡好，再 tap 客人上茶！');close()}
-function close(){$('veil').hidden=true;running=true;last=performance.now()}
-function show(html,act,label){holding(false);running=false;$('veil').hidden=false;$('veil').scrollTop=0;
+const cover=v=>{for(const e of $('game').children)if(e!==$('veil'))e.inert=v};
+function close(){$('veil').hidden=true;cover(false);running=true;last=performance.now()}
+function show(html,act,label){holding(false);running=false;cover(true);$('veil').hidden=false;$('veil').scrollTop=0;
  $('card').innerHTML=html+`<button class="go" id="go">${label}</button>`;$('go').onclick=act;$('go').focus({preventScroll:true})}
 const list=ws=>`<dl>${ws.map(w=>`<div><dt>${w[0]}</dt><dd>${w[3]}</dd></div>`).join('')}</dl>`;
 function intro(){stage='start';show(`<div class="hero"><button id="unc" aria-label="Uncle">${person(0)}</button>${person(1)}${person(4)}</div><h2 id="vt">头手，开工啦！</h2>
@@ -281,16 +286,16 @@ function egg(){beep([523,659,784,1046,1318]);
  <p>Uncle: 「点够了没有？好啦好啦，告诉你。」</p><p>Kopi Rush 第一版，2027 年元旦，在一台手机上诞生。</p>
  <p class="names"><b>主要制作者 Lead creator</b>Claude</p><p class="names"><b>第二制作者 Second creator</b>hoshimimiyabi140</p>
  <p>谢谢你来喝 kopi。错的那杯，我们都没看到。</p>`,intro,'回去开工 Back')}
-function begin(v){relax=v;beep([440]);startDay()}
-function endDay(){endSneak();stage='between';const fresh=WORDS.filter(w=>w[4]===day+1),d=day;day++;const heal=lives<3;if(heal)lives++;dayStart={day,cups,lives,relax};record();beep([523,659,784,1046]);
- show(`<h2 id="vt">Day ${d} 收工！</h2><p class="big">今天 ${served} 杯</p><p>开档到现在一共 ${cups} 杯。${sips?`偷喝了 ${sips} 杯，没人知道。`:''}${heal?'休息一晚，补回一颗心。':''}</p>${fresh.length?'<p>明天有新暗号 New lingo:</p>'+list(fresh):`<p>${relax?'明天客人更多，慢慢来。':'明天客人更多，也更急。Jia you!'}</p>`}${day===2?'<p>小心：中文配料只显示几秒，之后只剩暗号。</p>':day===3?'<p>记忆挑战：整个 order 过几秒会消失！忘记了，就用空杯 tap 客人再问一次。</p>':day>3?'<p>Order 会消失得更快。</p>':''}`,startDay,`开始 Day ${day}`)}
-function record(){if(!relax&&cups>best){best=cups;keep('kopiCups',best);return true}}
-function over(){endSneak();stage='over';const was=best,rec=record();beep([400,300,200],'sawtooth');
- show(`<div class="hero">${person(0,'sad')}${person(1,'sad')}${person(5,'sad')}</div><h2 id="vt">收档了……</h2><p class="big">${cups} 杯</p><p>你撑到 Day ${day}。${rec&&was?'破纪录了，厉害 sia!':`最高纪录 Best: ${best} 杯`}</p>`,()=>{day=1;cups=0;lives=3;startDay()},'再来一次 Play again')}
+function begin(v){if(v!==relax&&(day>1||cups))newRun();relax=v;beep([440]);startDay()}
+function endDay(){endSneak();stage='between';const fresh=WORDS.filter(w=>w[4]===day+1),d=day;day++;const heal=lives<3;if(heal)lives++;mark();record();beep([523,659,784,1046]);
+ show(`<h2 id="vt">Day ${d} 收工！</h2><p class="big">今天 ${served} 杯</p><p>开档到现在一共 ${cups} 杯。${sips?`偷喝了 ${sips} 杯，没人知道。`:''}${heal?'休息一晚，补回一颗心。':''}</p>${fresh.length?'<p>明天有新暗号 New lingo:</p>'+list(fresh):`<p>${day>8?'最难的你都撑过了，明天也一样。Steady!':relax?'明天客人更多，慢慢来。':'明天客人更多，也更急。Jia you!'}</p>`}${day===2?'<p>小心：中文配料只显示几秒，之后只剩暗号。</p>':day===3?'<p>记忆挑战：整个 order 过几秒会消失！忘记了，就用空杯 tap 客人再问一次。</p>':day>3&&day<9?'<p>Order 会消失得更快。</p>':''}`,startDay,`开始 Day ${day}`)}
+function record(){if(!relax&&cups>best){best=cups;keep('kopiCups',best)}}
+function over(){endSneak();stage='over';record();const rec=!relax&&runBest>0&&cups>runBest;beep([400,300,200],'sawtooth');
+ show(`<div class="hero">${person(0,'sad')}${person(1,'sad')}${person(5,'sad')}</div><h2 id="vt">收档了……</h2><p class="big">${cups} 杯</p><p>你撑到 Day ${day}。${rec?'破纪录了，厉害 sia!':`最高纪录 Best: ${best} 杯`}</p><button class="go soft" id="menu">换模式 Menu</button>`,()=>{newRun();startDay()},'再来一次 Play again');$('menu').onclick=()=>{newRun();intro()}}
 let last=performance.now();
 function tick(now){const dt=Math.min(.1,(now-last)/1000);last=now;
- if(running){if(sneak)sneakTick(dt);nextIn-=dt;if(nextIn<=0||(left&&!seats.some(Boolean)))arrive();
-  for(let i=0;i<3&&running;i++){const s=seats[i];if(!s)continue;if(!relax&&!sneak?.talk)s.t-=sneak?dt*.4:dt;if(!sneak)s.age+=dt;const ph=phase(s),turn=ph!==s.ph;s.ph=ph;
+ if(running){if(sneak)sneakTick(dt);const slow=sneak?.talk?0:sneak?dt*.4:dt;nextIn-=slow;if(nextIn<=0||(left&&!seats.some(Boolean)))arrive();
+  for(let i=0;i<3&&running;i++){const s=seats[i];if(!s)continue;if(!relax)s.t-=slow;if(!sneak)s.age+=dt;const ph=phase(s),turn=ph!==s.ph;s.ph=ph;
    if(s.t<=0){seats[i]=null;lives--;combo=0;drawSeat(i);stats();say(`${PEOPLE[s.p].n} 等太久，走掉了！`);beep([240,140],'sawtooth');if(lives<=0)over()}
    else if(!s.mad&&s.t/s.max<.35){s.mad=true;drawSeat(i)}else if(turn)drawSeat(i);else bar(i)}
   if(running&&!left&&!seats.some(Boolean))endDay()}
@@ -298,7 +303,7 @@ function tick(now){const dt=Math.min(.1,(now-last)/1000);last=now;
 
 $('mix').innerHTML=GROUPS.map(([k,os])=>`<div class="row" role="group" aria-label="${k}">${os.map(o=>`<button data-k="${k}" data-v="${o[0]}">${o[1]}<small>${o[2]}</small></button>`).join('')}</div>`).join('');
 $('seats').innerHTML='<button class="seat" disabled></button>'.repeat(3);
-$('mix').onclick=e=>{const b=e.target.closest('button');if(!b)return;cup[b.dataset.k]=b.dataset.v;drawCup();beep([b.dataset.k==='base'?330:392])};
+$('mix').onclick=e=>{const b=e.target.closest('button');if(!b||!running||sneak)return;cup[b.dataset.k]=b.dataset.v;drawCup();beep([b.dataset.k==='base'?330:392])};
 $('seats').onclick=e=>{const b=e.target.closest('.seat');if(b)serve([...$('seats').children].indexOf(b))};
 {const h=$('hold');
  h.onpointerdown=e=>{e.preventDefault();try{h.setPointerCapture(e.pointerId)}catch{}holding(true)};
@@ -307,14 +312,16 @@ $('seats').onclick=e=>{const b=e.target.closest('.seat');if(b)serve([...$('seats
  h.onkeydown=e=>{if(e.key===' '||e.key==='Enter'){e.preventDefault();holding(true)}};h.onkeyup=()=>holding(false)}
 $('talk').onclick=nextTalk;
 $('pour').onclick=()=>{endSneak();say('倒掉了，有点浪费 leh');beep([180])};
-$('clear').onclick=()=>{cup=plain();drawCup();beep([180])};
-$('help').onclick=()=>{if(stage!=='play'||!running)return;show(`<h2 id="vt">Kopi 暗号表</h2><p>游戏暂停中 Paused. 顺序: 饮料 + 奶 + 浓淡 + 甜度 + 冰。没讲的就用正常。</p>${list(WORDS)}<button class="go soft" id="menu">重新开始 / 换模式</button>`,close,'继续 Resume');$('menu').onclick=()=>{day=1;cups=0;lives=3;dayStart={day,cups,lives,relax};stats();intro()}};
+$('clear').onclick=()=>{if(!running||sneak)return;cup=plain();drawCup();beep([180])};
+$('help').onclick=()=>{if(stage!=='play'||!running)return;show(`<h2 id="vt">Kopi 暗号表</h2><p>游戏暂停中 Paused. 顺序: 饮料 + 奶 + 浓淡 + 甜度 + 冰。没讲的就用正常。</p>${list(WORDS)}<button class="go soft" id="menu">重新开始 / 换模式</button>`,close,'继续 Resume');$('menu').onclick=()=>{newRun();intro()}};
 $('snd').onclick=()=>{sound=(sound+2)%3;keep('kopiAudio',sound);sndLabel();audio();levels()};
 function sndLabel(){$('snd').textContent=['静音','只雨声','音乐开'][sound];$('snd').setAttribute('aria-label','声音 Sound: '+$('snd').textContent)}
-addEventListener('keydown',e=>{if(running&&!e.repeat&&'123'.includes(e.key))serve(e.key-1)});
+addEventListener('keydown',e=>{if(e.repeat||e.ctrlKey||e.metaKey||e.altKey)return;
+ if(e.key==='Escape'&&!running&&stage==='play')close();
+ else if(running&&'123'.includes(e.key))serve(e.key-1)});
 document.addEventListener('visibilitychange',()=>{if(document.hidden){if(running)$('help').click();ac?.suspend()?.catch?.(()=>{})}else if(ac&&sound)ac.resume()?.catch?.(()=>{})});
 addEventListener('click',()=>{if(ac&&sound&&ac.state!=='running')audio()},true);
-function boot(d){if(d?.day){day=d.day;cups=d.cups||0;lives=d.lives;relax=!!d.relax;dayStart={day,cups,lives,relax}}sndLabel();stats();drawCup();intro();requestAnimationFrame(tick)}
+function boot(d){if(d?.day){day=d.day;cups=d.cups||0;lives=d.lives;relax=!!d.relax;runBest=d.runBest??best;mark()}else newRun();sndLabel();stats();drawCup();intro();requestAnimationFrame(tick)}
 const hot=window.claude?.hot;
 hot?.snapshot?.(()=>stage==='over'?{}:dayStart);
 if(hot?.ready)hot.ready(boot);else boot(hot?.data??{});
