@@ -226,8 +226,10 @@ function arrive(){const free=[0,1,2].filter(i=>!seats[i]);if(!free.length||!left
 // Sneaking: one customer at a time looks up (away -> sus -> watch). Drinking while watched means caught.
 let sneak=null,sips=0;
 const glance=()=>Math.max(.5,.9-day*.05)+Math.random()*.7; // seconds between looks
-// A penalty leaves at least a moment, so the customer's line can be read before they walk out.
-const annoy=(s,part)=>{if(!relax){s.t=Math.max(Math.min(s.t,2.5),1.2,s.t-s.max*part);s.mad=true}};
+// Once per customer, a penalty leaves GRACE seconds so their line can be read before they walk out.
+// After that a penalty still never ends the visit by itself, but it can no longer add time.
+const GRACE=1.8;
+const annoy=(s,part)=>{if(relax)return;s.t=Math.max(s.spared?Math.min(s.t,GRACE):GRACE,s.t-s.max*part);if(s.t<=GRACE)s.spared=true;s.mad=true};
 const gaze=i=>sneak&&sneak.who===i?sneak.look:'away';
 const redraw=()=>[0,1,2].forEach(i=>drawSeat(i));
 const spoken=(k,v)=>({hot:'热的',peng:'冰的',gau:'浓的',po:'淡的'})[v]||(k==='body'?'正常浓度':cn(k,v));
